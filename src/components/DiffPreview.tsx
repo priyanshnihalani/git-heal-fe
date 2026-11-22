@@ -36,7 +36,7 @@ export const DiffPreview: React.FC = () => {
   }, [status]);
 
   return (
-    <div className="product-diff-card" aria-label="GitHeal verified pull request preview">
+    <div className="product-diff-card" aria-label="Soigné verified pull request preview">
       {/* Diff Header */}
       <div className="diff-card-header">
         <div className="header-meta">

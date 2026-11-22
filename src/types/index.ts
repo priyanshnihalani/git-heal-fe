@@ -84,6 +84,14 @@ export interface Repo {
   workflowFile?: string;
   lastCiStatus: 'success' | 'failure' | 'none';
   monitored: boolean;
+  watchedBranches?: string;
+  onlyWatchedBranches?: boolean;
+  autoFixMode?: 'auto_pr' | 'draft_pr' | 'triage_only';
+  testCommand?: string;
+  aiModel?: 'gemini' | 'groq';
+  prPrefix?: string;
+  autoLabels?: string;
+  envVars?: EnvVar[];
 }
 
 export interface User {

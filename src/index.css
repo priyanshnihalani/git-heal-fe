@@ -16,7 +16,9 @@ html, body {
   min-height: 100%;
   overflow-x: hidden;
   overflow-y: auto;
-  background-color: #fbfaf8;
+  background-color: var(--gh-bg, #f8fafc);
+  color: var(--gh-text-main, #0f172a);
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 #root {

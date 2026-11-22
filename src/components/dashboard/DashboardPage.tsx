@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import type { Run, DashboardStats, TokenUsage } from '../../types';
+import type { Run, DashboardStats, TokenUsage, Repo } from '../../types';
 import { api } from '../../services/api';
 import useRunPolling from '../../hooks/useRunPolling';
 import StatCard from './StatCard';
@@ -8,6 +8,11 @@ import UsageCard from './UsageCard';
 import RunRow from './RunRow';
 import Skeleton from '../common/Skeleton';
 import PageHeader from '../common/PageHeader';
+import HealingVelocityChart from './HealingVelocityChart';
+import LatestPrSpotlight from './LatestPrSpotlight';
+import RepoHealthWidget from './RepoHealthWidget';
+import SandboxFleetWidget from './SandboxFleetWidget';
+import RootCauseWidget from './RootCauseWidget';
 import './DashboardPage.css';
 
 type StatusFilter = 'all' | 'in_progress' | 'pr_opened' | 'merged' | 'failed';
@@ -16,6 +21,7 @@ export const DashboardPage: React.FC = () => {
   const { selectedRepo } = useAuth();
 
   const [runs, setRuns] = useState<Run[]>([]);
+  const [repos, setRepos] = useState<Repo[]>([]);
   const [stats, setStats] = useState<DashboardStats | null>(null);
   const [tokenUsage, setTokenUsage] = useState<TokenUsage | null>(null);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
@@ -25,14 +31,16 @@ export const DashboardPage: React.FC = () => {
   const fetchDashboardData = useCallback(async (isPolling = false) => {
     if (!isPolling) setError(null);
     try {
-      const [runsData, statsData, usageData] = await Promise.all([
+      const [runsData, statsData, usageData, reposData] = await Promise.all([
         api.runs.getAll({ repo: selectedRepo }),
         api.runs.getStats(),
         api.usage.getTokenUsage({ preset: 'today' }, selectedRepo),
+        api.repos.getAll(),
       ]);
       setRuns(runsData);
       setStats(statsData);
       setTokenUsage(usageData);
+      setRepos(reposData);
     } catch {
       if (!isPolling) {
         setError('Failed to load dashboard activity. Please check your connection.');
@@ -73,6 +81,11 @@ export const DashboardPage: React.FC = () => {
     };
   }, [runs]);
 
+  // Find latest verified PR for Spotlight
+  const latestVerifiedPr = useMemo(() => {
+    return runs.find((r) => (r.status === 'PR opened' || r.status === 'Merged') && r.patch) || runs[0] || null;
+  }, [runs]);
+
   // Filter runs based on segmented control
   const filteredRuns = runs.filter((run) => {
     if (statusFilter === 'all') return true;
@@ -92,19 +105,19 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <div className="dashboard-view-wrapper">
-      {/* Page Header with H1 + muted description line */}
+      {/* 1. Page Header */}
       <PageHeader
         title="Dashboard"
-        description="Autonomous CI/CD failure investigation and verified fixes."
+        description="Autonomous CI/CD failure investigation, sandbox regression isolation, and verified patches."
       />
 
-      {/* Autonomous CI Daemon Status Banner */}
+      {/* 2. Autonomous CI Daemon Status Banner */}
       <section className="agent-status-banner" aria-label="Autonomous agent status">
         <div className="agent-banner-left">
           <div className="agent-robot-frame">
             <img
               src="/github_login_teddy_assets/bottom-agents/mini-robot-coding.png"
-              alt="GitHeal Autonomous Daemon Robot"
+              alt="Soigné Autonomous Daemon Robot"
               className="agent-robot-img"
             />
           </div>
@@ -120,7 +133,7 @@ export const DashboardPage: React.FC = () => {
               Monitoring builds across {selectedRepo === 'all' ? 'all repositories' : selectedRepo}
             </h2>
             <p className="agent-banner-desc">
-              When a workflow fails, GitHeal extracts the error log, isolates the regression in a Docker sandbox, verifies the patch, and opens a clean pull request for review.
+              When a workflow fails, Soigné extracts the error log, isolates the regression in a Docker sandbox, verifies the patch, and opens a clean pull request for review.
             </p>
           </div>
         </div>
@@ -141,7 +154,7 @@ export const DashboardPage: React.FC = () => {
         </div>
       </section>
 
-      {/* 1. Status Strip (Tokens left today, Failures · 30d, Fixes verified, Merge rate) */}
+      {/* 3. Status Strip (Tokens left today, Failures · 30d, Fixes verified, Merge rate) */}
       <section className="status-strip" aria-label="System status overview">
         {isLoading && !stats ? (
           <div className="stat-cards-skeleton">
@@ -154,7 +167,7 @@ export const DashboardPage: React.FC = () => {
           </div>
         ) : (
           <div className="stat-cards-grid">
-            {/* 1. Tokens left today (from Stage C) */}
+            {/* 1. Tokens left today */}
             <UsageCard usage={tokenUsage} />
 
             {/* 2. Failures · 30d */}
@@ -179,51 +192,23 @@ export const DashboardPage: React.FC = () => {
         )}
       </section>
 
-      {/* Developer Impact & Automation Highlights */}
-      <section className="dashboard-impact-strip" aria-label="Autonomous agent efficiency highlights">
-        <div className="impact-card">
-          <div className="impact-card-content">
-            <div className="impact-icon-wrap icon-purple">
-              <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
-                <path d="M9.504.43a1.5 1.5 0 0 1 .536 1.455l-.47 3.515h3.68a1.5 1.5 0 0 1 1.157 2.454l-6.5 8a1.5 1.5 0 0 1-2.408-1.78l1.01-3.674H3.25a1.5 1.5 0 0 1-1.341-2.17l3.5-7A1.5 1.5 0 0 1 6.75 0h2.004a1.5 1.5 0 0 1 .75.43Z" />
-              </svg>
-            </div>
-            <div>
-              <div className="impact-card-header">
-                <h3 className="impact-card-title">Rapid Autonomous Fixes</h3>
-                <span className="impact-metric-pill">42s avg</span>
-              </div>
-              <p className="impact-card-desc">
-                From GitHub Actions failure detection to verified pull request creation in under a minute.
-              </p>
-            </div>
-          </div>
+      {/* 4. Visual Intelligence & Operations Grid (2-Column SaaS Layout) */}
+      <section className="dashboard-intel-grid" aria-label="Autonomous operations & healing intelligence">
+        {/* Left Column: Velocity Chart + Latest Verified PR Spotlight */}
+        <div className="intel-col-main">
+          <HealingVelocityChart />
+          <LatestPrSpotlight run={latestVerifiedPr} />
         </div>
 
-        <div className="impact-card">
-          <div className="impact-card-content">
-            <div className="impact-robot-wrap">
-              <img
-                src="/github_login_teddy_assets/bottom-agents/mini-robot-star.png"
-                alt=""
-                className="impact-mini-robot"
-                aria-hidden="true"
-              />
-            </div>
-            <div>
-              <div className="impact-card-header">
-                <h3 className="impact-card-title">Engineering Time Reclaimed</h3>
-                <span className="impact-metric-pill">~14.8 hrs</span>
-              </div>
-              <p className="impact-card-desc">
-                Zero human triage required for common stack trace regressions, syntax updates, and expired auth claims.
-              </p>
-            </div>
-          </div>
+        {/* Right Column: Repos Health Watch + Sandbox Fleet + Root Cause */}
+        <div className="intel-col-side">
+          <RepoHealthWidget repos={repos} />
+          <SandboxFleetWidget />
+          <RootCauseWidget />
         </div>
       </section>
 
-      {/* 2. Error Banner */}
+      {/* 5. Error Banner */}
       {error && (
         <div className="dashboard-error-box" role="alert">
           <span className="error-text">{error}</span>
@@ -237,12 +222,11 @@ export const DashboardPage: React.FC = () => {
         </div>
       )}
 
-      {/* 3. Live Activity List */}
+      {/* 6. Live Activity List */}
       <section className="activity-section" aria-label="Live CI/CD healing activity">
         <div className="activity-header-bar">
           <div className="activity-title-group">
             <h2 className="activity-title">Live activity</h2>
-            {/* Live pill with pulsing dot and tooltip */}
             <span
               className="live-indicator-pill"
               title="Updates every 5 seconds"
@@ -324,7 +308,6 @@ export const DashboardPage: React.FC = () => {
               ))}
             </div>
           ) : filteredRuns.length === 0 ? (
-            /* Empty state when no runs match filter or no failures */
             <div className="dashboard-empty-state" role="status">
               <img
                 src="/github_login_teddy_assets/main-bears/bear-repo-eating.png"
@@ -337,7 +320,7 @@ export const DashboardPage: React.FC = () => {
               </h3>
               <p className="empty-state-subtitle">
                 {statusFilter === 'all'
-                  ? 'GitHeal is actively listening for failing CI workflows. When a build breaks, investigation triggers automatically.'
+                  ? 'Soigné is actively listening for failing CI workflows. When a build breaks, investigation triggers automatically.'
                   : 'There are currently no CI runs with this status.'}
               </p>
             </div>

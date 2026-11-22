@@ -6,6 +6,7 @@ import { api } from '../../services/api';
 import Skeleton from '../common/Skeleton';
 import PageHeader from '../common/PageHeader';
 import TypedConfirmDialog from './TypedConfirmDialog';
+import ThemeCustomizer from './ThemeCustomizer';
 import './SettingsPage.css';
 
 export const SettingsPage: React.FC = () => {
@@ -124,7 +125,7 @@ export const SettingsPage: React.FC = () => {
         {/* Header with Inline Save Feedback */}
         <PageHeader
           title="Settings"
-          description="Manage repository connections, agent notifications, and behavior."
+          description="Manage repository connections, appearance themes, agent notifications, and behavior."
           action={
             saveStatus ? (
               <div className="save-feedback-pill" role="status" aria-live="polite">
@@ -133,6 +134,9 @@ export const SettingsPage: React.FC = () => {
             ) : undefined
           }
         />
+
+        {/* Section: Antigravity-Style Theme & Appearance Customizer */}
+        <ThemeCustomizer />
 
         {/* Section 1: Connected Repositories */}
         <section className="settings-section-card" aria-labelledby="heading-repos">

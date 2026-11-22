@@ -61,12 +61,12 @@ export const GitHubLoginPage: React.FC = () => {
       <main className="login-content-column">
 
         {/* 1. Hero Section */}
-        <section className="hero-section" aria-label="GitHeal overview">
+        <section className="hero-section" aria-label="Soigné overview">
           <div className="hero-branding-row">
             <div className="github-icon-badge" aria-hidden="true">
               <img
                 src="/GitHeal_AI_Health_Logo.png"
-                alt="GitHeal"
+                alt="Soigné"
                 className="hero-logo-img"
               />
             </div>
@@ -77,7 +77,7 @@ export const GitHubLoginPage: React.FC = () => {
           </h1>
 
           <p className="hero-subheadline">
-            GitHeal investigates failed builds, tests fixes in an isolated sandbox, and opens verified pull requests—so you can focus on shipping.
+            Soigné investigates failed builds, tests fixes in an isolated sandbox, and opens verified pull requests—so you can focus on shipping.
           </p>
         </section>
 
@@ -90,7 +90,7 @@ export const GitHubLoginPage: React.FC = () => {
               onClick={handleGitHubLogin}
               disabled={isLoading}
               aria-busy={isLoading}
-              aria-label="Continue with GitHub to authorize GitHeal"
+              aria-label="Continue with GitHub to authorize Soigné"
             >
               {isLoading ? (
                 <span className="spinner" aria-hidden="true" />

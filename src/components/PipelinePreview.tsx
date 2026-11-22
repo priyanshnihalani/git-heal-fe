@@ -79,7 +79,7 @@ export const PipelinePreview: React.FC = () => {
   return (
     <section
       className="how-it-works-section"
-      aria-label="How GitHeal works"
+      aria-label="How Soigné works"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >

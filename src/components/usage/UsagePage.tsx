@@ -159,7 +159,7 @@ export const UsagePage: React.FC = () => {
           <div className="arch-robot-frame">
             <img
               src="/github_login_teddy_assets/bottom-agents/mini-robot-coding.png"
-              alt="GitHeal AI Agent Architecture"
+              alt="Soigné AI Agent Architecture"
               className="arch-robot-img"
             />
           </div>
@@ -171,7 +171,7 @@ export const UsagePage: React.FC = () => {
             </div>
             <h2 className="arch-card-title">Multi-Agent CI/CD Healing Pipeline</h2>
             <p className="arch-card-desc">
-              GitHeal routes failed builds through specialized agent models, enforcing AST syntax validity and strict Docker container reproduction before writing patches.
+              Soigné routes failed builds through specialized agent models, enforcing AST syntax validity and strict Docker container reproduction before writing patches.
             </p>
           </div>
         </div>

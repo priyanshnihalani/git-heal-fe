@@ -38,11 +38,12 @@
 
 /* Section Cards */
 .settings-section-card {
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: var(--gh-surface, #FFFFFF);
+  border: 1px solid var(--gh-border, #E2E8F0);
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .section-card-header {
@@ -56,13 +57,13 @@
 .section-title {
   font-size: 16px;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--gh-text-main, #0F172A);
   margin: 0 0 4px;
 }
 
 .section-desc {
   font-size: 13px;
-  color: #475569; /* WCAG AA */
+  color: var(--gh-text-muted, #475569); /* WCAG AA */
   margin: 0;
 }
 

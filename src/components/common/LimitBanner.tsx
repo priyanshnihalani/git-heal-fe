@@ -12,7 +12,7 @@ export const LimitBanner: React.FC = () => {
   useEffect(() => {
     // Check if 80% toast was dismissed today in localStorage
     const today = new Date().toISOString().split('T')[0];
-    const dismissedDay = localStorage.getItem('githeal_toast_dismissed_date');
+    const dismissedDay = localStorage.getItem('soigne_toast_dismissed_date');
     if (dismissedDay === today) {
       setToastDismissed(true);
     }
@@ -26,7 +26,7 @@ export const LimitBanner: React.FC = () => {
 
   const handleDismissToast = () => {
     const today = new Date().toISOString().split('T')[0];
-    localStorage.setItem('githeal_toast_dismissed_date', today);
+    localStorage.setItem('soigne_toast_dismissed_date', today);
     setToastDismissed(true);
   };
 

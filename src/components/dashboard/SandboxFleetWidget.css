@@ -1,0 +1,138 @@
+/* SandboxFleetWidget.css */
+
+.sandbox-fleet-widget-card {
+  background: var(--gh-surface, #ffffff);
+  border: 1px solid var(--gh-border, #e2e8f0);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.fleet-widget-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.fleet-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.fleet-icon {
+  color: #475569;
+}
+
+.fleet-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gh-text-main, #0f172a);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.fleet-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #065f46;
+}
+
+.fleet-pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+  animation: pulse-fleet-dot 2s infinite ease-in-out;
+}
+
+@keyframes pulse-fleet-dot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.7;
+  }
+}
+
+.fleet-nodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fleet-node-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--gh-surface-subtle, #f8fafc);
+  border: 1px solid var(--gh-border-subtle, #f1f5f9);
+  border-radius: 8px;
+  transition: all 0.15s ease;
+}
+
+.fleet-node-item:hover {
+  background: var(--gh-surface-elevated, #f1f5f9);
+  border-color: var(--gh-border, #e2e8f0);
+}
+
+.node-icon-frame {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: var(--gh-surface, #ffffff);
+  border: 1px solid var(--gh-border, #e2e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gh-text-muted, #475569);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.node-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.node-headline {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.node-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gh-text-main, #0f172a);
+}
+
+.node-runtime {
+  font-size: 10.5px;
+  color: var(--gh-text-muted, #64748b);
+}
+
+.node-task-desc {
+  font-size: 11px;
+  color: var(--gh-text-muted, #64748b);
+  line-height: 1.35;
+}

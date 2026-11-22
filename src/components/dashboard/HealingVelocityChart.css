@@ -1,0 +1,255 @@
+/* HealingVelocityChart.css - Continuous Spline Area Timeline */
+
+.timeline-chart-card {
+  background: var(--gh-surface, #ffffff);
+  border: 1px solid var(--gh-border, #e2e8f0);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.timeline-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.timeline-title-group {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.timeline-icon-wrap {
+  width: 32px;
+  height: 32px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f172a;
+  flex-shrink: 0;
+}
+
+.timeline-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gh-text-main, #0f172a);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.timeline-card-desc {
+  font-size: 12px;
+  color: var(--gh-text-muted, #64748b);
+  margin: 2px 0 0;
+}
+
+.timeline-legend {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.legend-bullet {
+  width: 8px;
+  height: 8px;
+  border-radius: 3px;
+}
+
+.bullet-intercepted {
+  background: #6366f1;
+}
+
+.bullet-healed {
+  background: #10b981;
+}
+
+/* SVG Timeline Canvas Container */
+.timeline-svg-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-svg-canvas {
+  width: 100%;
+  height: 145px;
+  overflow: visible;
+}
+
+.timeline-node {
+  cursor: pointer;
+  transition: r 0.15s ease, stroke-width 0.15s ease;
+}
+
+/* Floating Tooltip */
+.timeline-floating-tooltip {
+  position: absolute;
+  top: 10px;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+  z-index: 20;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.tooltip-date-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.tooltip-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+}
+
+.tooltip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* X-Axis Days Bar */
+.timeline-days-axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+  border-top: 1px solid var(--gh-border, #f1f5f9);
+}
+
+.axis-day-btn {
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  outline: none;
+}
+
+.axis-day-btn:hover,
+.axis-day-btn.is-active {
+  background: rgba(125, 125, 125, 0.1);
+}
+
+.axis-day-btn.is-active .day-name {
+  color: var(--gh-text-main, #0f172a);
+  font-weight: 700;
+}
+
+.day-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gh-text-muted, #64748b);
+  text-transform: uppercase;
+}
+
+.day-subdate {
+  font-size: 10px;
+  color: var(--gh-text-muted, #94a3b8);
+}
+
+/* Footer Metrics */
+.timeline-footer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--gh-border, #f1f5f9);
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--gh-text-muted, #64748b);
+}
+
+.footer-metric-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pill-icon {
+  flex-shrink: 0;
+}
+
+.text-indigo {
+  color: #6366f1;
+}
+
+.text-emerald {
+  color: #10b981;
+}
+
+/* Mobile & Ultrawide Responsive */
+@media (max-width: 600px) {
+  .timeline-chart-card {
+    padding: 16px;
+  }
+  .timeline-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .timeline-legend {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+  }
+  .axis-day-btn {
+    padding: 2px 4px;
+  }
+  .timeline-footer-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 2560px) {
+  .timeline-chart-card {
+    padding: 24px 28px;
+  }
+  .timeline-svg-canvas {
+    height: 180px;
+  }
+}

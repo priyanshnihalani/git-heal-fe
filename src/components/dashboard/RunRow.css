@@ -6,8 +6,8 @@
   align-items: center;
   gap: 20px;
   padding: 16px 20px;
-  background: #FFFFFF;
-  border-bottom: 1px solid #F1F5F9;
+  background: var(--gh-surface, #FFFFFF);
+  border-bottom: 1px solid var(--gh-border, #F1F5F9);
   text-decoration: none;
   color: inherit;
   transition: background-color 0.15s ease;
@@ -19,7 +19,7 @@
 }
 
 .run-row-grid-link:hover {
-  background: #F6F8FA;
+  background: rgba(125, 125, 125, 0.08);
 }
 
 .run-row-grid-link:focus-visible {
@@ -46,7 +46,7 @@
 .run-repo-name {
   font-weight: 600;
   font-size: 14px;
-  color: #0F172A;
+  color: var(--gh-text-main, #0F172A);
 }
 
 .run-branch-badge {

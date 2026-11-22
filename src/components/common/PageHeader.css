@@ -14,19 +14,21 @@
 }
 
 .page-header-title {
-  font-size: 24px;
+  font-size: 26px;
   font-weight: 700;
-  color: #0F172A;
+  color: var(--gh-header-title, var(--gh-text-main, #0F172A));
   margin: 0;
   letter-spacing: -0.025em;
   line-height: 1.25;
+  transition: color 0.18s ease;
 }
 
 .page-header-desc {
   font-size: 14px;
-  color: #475569; /* WCAG AA contrast (5.4:1 against #FAFAFC) */
+  color: var(--gh-header-desc, var(--gh-text-muted, #475569));
   margin: 0;
   line-height: 1.5;
+  transition: color 0.18s ease;
 }
 
 .page-header-action {

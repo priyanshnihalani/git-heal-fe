@@ -1,0 +1,103 @@
+/* RootCauseWidget.css */
+
+.rootcause-widget-card {
+  background: var(--gh-surface, #ffffff);
+  border: 1px solid var(--gh-border, #e2e8f0);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.rootcause-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rootcause-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rootcause-icon {
+  color: #475569;
+}
+
+.rootcause-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gh-text-main, #0f172a);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.rootcause-sub-badge {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--gh-text-muted, #64748b);
+  background: var(--gh-surface-subtle, #f1f5f9);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.rootcause-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rootcause-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rootcause-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.rootcause-cat-name {
+  color: var(--gh-text-muted, #334155);
+  font-weight: 500;
+}
+
+.rootcause-cat-percent {
+  font-weight: 700;
+  color: var(--gh-text-main, #0f172a);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.rootcause-track {
+  width: 100%;
+  height: 6px;
+  background: var(--gh-surface-subtle, #f1f5f9);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.rootcause-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.4s ease;
+}
+
+.bar-indigo {
+  background: #6366f1;
+}
+
+.bar-emerald {
+  background: #10b981;
+}
+
+.bar-slate {
+  background: #64748b;
+}

@@ -21,10 +21,10 @@ export function computeDiffCounts(lines: DiffLine[]): { additions: number; delet
 }
 
 const STORAGE_KEYS = {
-  USER: 'githeal_user',
-  REPOS: 'githeal_repos',
-  RUNS: 'githeal_runs',
-  SETTINGS: 'githeal_settings',
+  USER: 'soigne_user',
+  REPOS: 'soigne_repos',
+  RUNS: 'soigne_runs',
+  SETTINGS: 'soigne_settings',
 };
 
 const SEED_USER: User = {
@@ -298,7 +298,7 @@ const SEED_RUNS: Run[] = [
     rootCause:
       'The failing test relies on an unmocked external Redis sentinel service that is unreachable in ephemeral CI environments. Patch attempts could not verify passing tests without modifying integration infrastructure.',
     failureReason:
-      'GitHeal attempted 3 minimal backoff patches, but the test failure stems from external Redis networking in the test environment rather than application code logic.',
+      'Soigné attempted 3 minimal backoff patches, but the test failure stems from external Redis networking in the test environment rather than application code logic.',
     humanRecommendation:
       'Check if the Redis sentinel sidecar container is specified in `.github/workflows/ci.yml`. The test failed due to connection refused on port 26379.',
   },
@@ -403,6 +403,48 @@ export const api = {
       const updated = all.map((r) => (r.id === repoId ? { ...r, monitored: false } : r));
       localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
       return updated.filter((r) => r.monitored);
+    },
+
+    async toggleMonitoring(repoId: string, monitored: boolean): Promise<Repo> {
+      await new Promise((r) => setTimeout(r, 10));
+      const all = await api.repos.getAll();
+      const updated = all.map((r) => (r.id === repoId ? { ...r, monitored } : r));
+      localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
+      const found = updated.find((r) => r.id === repoId);
+      if (!found) throw new Error('Repo not found');
+      return found;
+    },
+
+    async getById(repoId: string): Promise<Repo | null> {
+      await new Promise((r) => setTimeout(r, 10));
+      const all = await api.repos.getAll();
+      const repo = all.find((r) => r.id === repoId || r.name === repoId || r.fullName === repoId);
+      if (!repo) return null;
+      // Provide sensible defaults if not set
+      return {
+        ...repo,
+        watchedBranches: repo.watchedBranches || 'main, master, release/*',
+        onlyWatchedBranches: repo.onlyWatchedBranches !== undefined ? repo.onlyWatchedBranches : true,
+        autoFixMode: repo.autoFixMode || 'auto_pr',
+        testCommand: repo.testCommand || (repo.language === 'TypeScript' ? 'npm test' : repo.language === 'Python' ? 'pytest' : 'go test ./...'),
+        aiModel: repo.aiModel || 'gemini',
+        prPrefix: repo.prPrefix || 'soigne/fix-',
+        autoLabels: repo.autoLabels || 'soigne-verified, automated-fix',
+        envVars: repo.envVars || [
+          { id: 'ev_1', key: 'NODE_ENV', value: 'test', isSecret: false },
+          { id: 'ev_2', key: 'TEST_SECRET_KEY', value: 'sk_test_••••••••••••', isSecret: true },
+        ],
+      };
+    },
+
+    async updateRepo(repoId: string, updates: Partial<Repo>): Promise<Repo> {
+      await new Promise((r) => setTimeout(r, 10));
+      const all = await api.repos.getAll();
+      const updated = all.map((r) => (r.id === repoId ? { ...r, ...updates } : r));
+      localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
+      const found = updated.find((r) => r.id === repoId);
+      if (!found) throw new Error('Repo not found');
+      return found;
     },
   },
 

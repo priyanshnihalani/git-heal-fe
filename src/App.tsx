@@ -5,6 +5,9 @@ import GitHubLoginPage from './components/GitHubLoginPage';
 import AuthCallbackPage from './components/auth/AuthCallbackPage';
 import OnboardingPage from './components/onboarding/OnboardingPage';
 import DashboardPage from './components/dashboard/DashboardPage';
+import HealedPrsPage from './components/prs/HealedPrsPage';
+import RepositoriesPage from './components/repos/RepositoriesPage';
+import RepoSettingsPage from './components/repos/RepoSettingsPage';
 import RunDetailPage from './components/runs/RunDetailPage';
 import SettingsPage from './components/settings/SettingsPage';
 import UsagePage from './components/usage/UsagePage';
@@ -34,6 +37,68 @@ function App() {
             element={
               <ProtectedRoute withAppShell={true}>
                 <DashboardPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Authenticated Healed PRs Route */}
+          <Route
+            path="/prs"
+            element={
+              <ProtectedRoute withAppShell={true}>
+                <HealedPrsPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Authenticated Repositories Route */}
+          <Route
+            path="/repos"
+            element={
+              <ProtectedRoute withAppShell={true}>
+                <RepositoriesPage />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Authenticated Individual Repository Settings Routes (Supports ID, FullName acme/repo, and aliases) */}
+          <Route
+            path="/repos/:id/settings"
+            element={
+              <ProtectedRoute withAppShell={true}>
+                <RepoSettingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/repos/:owner/:repo/settings"
+            element={
+              <ProtectedRoute withAppShell={true}>
+                <RepoSettingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/repos/:id"
+            element={
+              <ProtectedRoute withAppShell={true}>
+                <RepoSettingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/repos/:owner/:repo"
+            element={
+              <ProtectedRoute withAppShell={true}>
+                <RepoSettingsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/repo-settings/:id"
+            element={
+              <ProtectedRoute withAppShell={true}>
+                <RepoSettingsPage />
               </ProtectedRoute>
             }
           />

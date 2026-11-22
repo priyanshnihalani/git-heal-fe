@@ -299,7 +299,7 @@ export const RunDetailPage: React.FC = () => {
         <div className="honest-failure-banner" role="alert">
           <div className="failure-banner-header">
             <XCircle size={18} className="failure-icon" aria-hidden="true" />
-            <strong>GitHeal couldn&rsquo;t fix this automatically</strong>
+            <strong>Soigné couldn&rsquo;t fix this automatically</strong>
           </div>
           <p className="failure-reason-text">{run.failureReason}</p>
           {run.humanRecommendation && (

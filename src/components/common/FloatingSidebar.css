@@ -1,0 +1,460 @@
+/* FloatingSidebar.css - Capsule Dock Navigation */
+
+.soigne-sidebar-dock {
+  position: fixed;
+  left: 18px;
+  top: 18px;
+  width: 64px;
+  height: calc(100vh - 36px);
+  min-height: 520px;
+  max-height: calc(100vh - 36px);
+  background: var(--gh-surface, #ffffff);
+  border: 1px solid var(--gh-border, #e2e8f0);
+  box-shadow:
+    0 16px 40px -6px rgba(15, 23, 42, 0.12),
+    0 4px 12px -2px rgba(15, 23, 42, 0.05);
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 8px;
+  z-index: 1000;
+  user-select: none;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* 1. Top Brand Logo & Status Dot */
+.sidebar-brand-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 6px;
+}
+
+.sidebar-brand-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gh-surface, #ffffff);
+  border: 1px solid var(--gh-border, rgba(0, 0, 0, 0.08));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sidebar-brand-btn:hover {
+  transform: scale(1.08);
+}
+
+.sidebar-brand-img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Live CI Daemon Pulsing Green Dot */
+.daemon-live-indicator {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  background-color: #10b981;
+  border: 2px solid var(--gh-surface, #ffffff);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+  animation: pulse-green 2.2s infinite ease-in-out;
+}
+
+@keyframes pulse-green {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+  }
+}
+
+.sidebar-hairline {
+  width: 28px;
+  height: 1px;
+  background: var(--gh-border, rgba(0, 0, 0, 0.08));
+  margin-top: 12px;
+  margin-bottom: 6px;
+}
+
+/* 2. Core Navigation Items */
+.sidebar-nav-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.dock-nav-item {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--gh-text-muted, #475569);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.dock-nav-item:hover {
+  color: var(--gh-text-main, #0f172a);
+  background: rgba(125, 125, 125, 0.12);
+  transform: translateY(-1px);
+}
+
+.dock-nav-item:focus-visible {
+  box-shadow: 0 0 0 2px var(--gh-accent, #0f172a);
+}
+
+/* Active State: Elevated Pill */
+.dock-nav-item.is-active {
+  background: var(--gh-accent, #0f172a);
+  color: #ffffff;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.16),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Live Self-Healing Pink Dot */
+.dock-icon-with-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-healing-dot {
+  position: absolute;
+  top: -2px;
+  right: -3px;
+  width: 7px;
+  height: 7px;
+  background-color: #f43f5e;
+  border: 1.5px solid var(--gh-surface, #edf1f6);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(244, 63, 94, 0.7);
+  animation: pulse-pink 1.8s infinite ease-in-out;
+}
+
+@keyframes pulse-pink {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.85;
+  }
+}
+
+/* 3. Center Slider Track */
+.sidebar-track-rail {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+  position: relative;
+  min-height: 48px;
+}
+
+.track-rail-line {
+  width: 2px;
+  height: 60%;
+  max-height: 120px;
+  background: var(--gh-border, #cbd5e1);
+  border-radius: 9999px;
+  opacity: 0.85;
+}
+
+.track-rail-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 5px;
+  height: 5px;
+  background-color: var(--gh-text-muted, #475569);
+  border-radius: 50%;
+}
+
+/* 4. Bottom Controls & Avatar */
+.sidebar-bottom-group {
+  margin-top: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.dock-avatar-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  padding: 0;
+  border: 2px solid var(--gh-border, #ffffff);
+  background: var(--gh-surface, #f1f5f9);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dock-avatar-btn:hover,
+.dock-avatar-btn.is-open {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 2px var(--gh-accent, #0f172a), 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.dock-avatar-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.dock-avatar-initials {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--gh-text-main, #334155);
+  text-transform: uppercase;
+}
+
+/* User Account Flyout Popover */
+.dock-user-popover {
+  position: absolute;
+  left: calc(100% + 14px);
+  bottom: 0px;
+  width: 220px;
+  background: var(--gh-surface, #ffffff);
+  border: 1px solid var(--gh-border, #e2e8f0);
+  border-radius: 14px;
+  box-shadow: 0 14px 34px -4px rgba(15, 23, 42, 0.15), 0 4px 10px rgba(15, 23, 42, 0.05);
+  padding: 10px;
+  z-index: 1100;
+  animation: popover-fade-slide 0.15s ease-out;
+}
+
+@keyframes popover-fade-slide {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.popover-user-header {
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--gh-border, #f1f5f9);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.popover-user-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gh-text-main, #0f172a);
+}
+
+.popover-user-login {
+  font-size: 11.5px;
+  color: var(--gh-text-muted, #64748b);
+}
+
+.popover-plan-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 2px 7px;
+  border-radius: 9999px;
+  margin-top: 6px;
+  width: fit-content;
+}
+
+.popover-menu-list {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0 2px;
+  gap: 2px;
+}
+
+.popover-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--gh-text-main, #334155);
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease;
+}
+
+.popover-menu-item:hover {
+  background-color: rgba(125, 125, 125, 0.1);
+  color: var(--gh-text-main, #0f172a);
+}
+
+.popover-menu-item.logout-item {
+  color: #ef4444;
+  margin-top: 4px;
+  border-top: 1px solid var(--gh-border, #f1f5f9);
+  padding-top: 8px;
+}
+
+.popover-menu-item.logout-item:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+/* Tooltip on Desktop Hover */
+.dock-tooltip {
+  position: absolute;
+  left: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  background: var(--gh-surface, #0f172a);
+  border: 1px solid var(--gh-border, #334155);
+  box-shadow: 0 10px 25px -4px rgba(0, 0, 0, 0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  z-index: 1200;
+}
+
+.tooltip-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gh-text-main, #ffffff);
+  line-height: 1.2;
+}
+
+.tooltip-desc {
+  font-size: 10px;
+  color: var(--gh-text-muted, #94a3b8);
+  font-weight: 400;
+  margin-top: 1px;
+}
+
+.dock-nav-item:hover .dock-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Liquid Mobile & Tablet Responsive (< 768px) */
+@media (max-width: 768px) {
+  .soigne-sidebar-dock {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 12px;
+    transform: translateX(-50%);
+    width: auto;
+    max-width: calc(100vw - 24px);
+    height: 54px;
+    max-height: 54px;
+    min-height: 54px;
+    flex-direction: row;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 12px 30px -4px rgba(15, 23, 42, 0.22), 0 4px 10px -2px rgba(15, 23, 42, 0.1);
+  }
+
+  .sidebar-brand-section,
+  .sidebar-track-rail,
+  .dock-tooltip {
+    display: none;
+  }
+
+  .sidebar-nav-group {
+    flex-direction: row;
+    gap: 6px;
+    width: auto;
+  }
+
+  .dock-nav-item {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sidebar-bottom-group {
+    margin-top: 0;
+    width: auto;
+  }
+
+  .dock-avatar-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .dock-user-popover {
+    bottom: calc(100% + 14px);
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 250px;
+  }
+}
+
+@media (max-width: 380px) {
+  .soigne-sidebar-dock {
+    gap: 4px;
+    padding: 4px 10px;
+  }
+
+  .dock-nav-item {
+    width: 34px;
+    height: 34px;
+  }
+}

@@ -189,10 +189,10 @@ export const OnboardingPage: React.FC = () => {
         <div className="onboarding-brand-bar">
           <img
             src="/GitHeal_AI_Health_Logo.png"
-            alt="GitHeal Logo"
+            alt="Soigné Logo"
             className="onboarding-brand-logo"
           />
-          <span className="onboarding-brand-name">GitHeal</span>
+          <span className="onboarding-brand-name">Soigné</span>
         </div>
 
         {/* Header with Mascot Bear (~120px) */}
@@ -200,13 +200,13 @@ export const OnboardingPage: React.FC = () => {
           <div className="onboarding-header-main">
             <div className="onboarding-badge">Setup</div>
             <h1 className="onboarding-title">
-              {step === 1 && 'Choose repositories for GitHeal to watch'}
+              {step === 1 && 'Choose repositories for Soigné to watch'}
               {step === 2 && 'Select branches to watch'}
               {step === 3 && 'Configure environment variables & secrets'}
             </h1>
             <p className="onboarding-subtitle">
               {step === 1 &&
-                'GitHeal will listen for failed GitHub Actions workflow runs, run tests in an isolated sandbox, and open verified pull requests for review.'}
+                'Soigné will listen for failed GitHub Actions workflow runs, run tests in an isolated sandbox, and open verified pull requests for review.'}
               {step === 2 &&
                 'Specify which branches trigger automated investigations. You can use standard names or wildcard glob patterns.'}
               {step === 3 &&
