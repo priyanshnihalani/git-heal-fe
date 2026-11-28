@@ -27,6 +27,8 @@ const STORAGE_KEYS = {
   SETTINGS: 'soigne_settings',
 };
 
+const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api';
+
 const SEED_USER: User = {
   id: 'usr_849201',
   login: 'alex-developer',
@@ -372,11 +374,19 @@ export const api = {
   // Repos
   repos: {
     async getAll(): Promise<Repo[]> {
-      await new Promise((r) => setTimeout(r, 10));
-      const raw = localStorage.getItem(STORAGE_KEYS.REPOS);
-      if (raw) {
-        return JSON.parse(raw);
+      try {
+        const res = await fetch(`${API_BASE}/repos`);
+        if (res.ok) {
+          const backendRepos: Repo[] = await res.json();
+          if (backendRepos && backendRepos.length > 0) {
+            return backendRepos;
+          }
+        }
+      } catch (err) {
+        console.warn('[API] Backend unreachable for repos, using local store:', err);
       }
+      const raw = localStorage.getItem(STORAGE_KEYS.REPOS);
+      if (raw) return JSON.parse(raw);
       localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(SEED_REPOS));
       return SEED_REPOS;
     },
@@ -406,7 +416,19 @@ export const api = {
     },
 
     async toggleMonitoring(repoId: string, monitored: boolean): Promise<Repo> {
-      await new Promise((r) => setTimeout(r, 10));
+      try {
+        const res = await fetch(`${API_BASE}/repos/${repoId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ monitored }),
+        });
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (err) {
+        console.warn(`[API] Failed to toggle monitoring on backend for #${repoId}:`, err);
+      }
+
       const all = await api.repos.getAll();
       const updated = all.map((r) => (r.id === repoId ? { ...r, monitored } : r));
       localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
@@ -450,8 +472,27 @@ export const api = {
 
   // Runs
   runs: {
-    async getAll(filter?: { repo?: string; status?: string }): Promise<Run[]> {
-      await new Promise((r) => setTimeout(r, 10));
+        async getAll(filter?: { repo?: string; status?: string }): Promise<Run[]> {
+      try {
+        const res = await fetch(`${API_BASE}/runs`);
+        if (res.ok) {
+          const backendRuns: Run[] = await res.json();
+          if (backendRuns && backendRuns.length > 0) {
+            let list = backendRuns;
+            if (filter?.repo && filter.repo !== 'all') {
+              list = list.filter((r) => r.repo === filter.repo);
+            }
+            if (filter?.status && filter.status !== 'all') {
+              list = list.filter((r) => r.status.toLowerCase() === filter.status?.toLowerCase());
+            }
+            return list;
+          }
+        }
+      } catch (err) {
+        console.warn('[API] Backend unreachable for runs, using local store:', err);
+      }
+
+      // Fallback if backend is offline or has no runs yet
       const raw = localStorage.getItem(STORAGE_KEYS.RUNS);
       let list: Run[] = raw ? JSON.parse(raw) : SEED_RUNS;
       if (!raw) {
@@ -468,12 +509,29 @@ export const api = {
     },
 
     async getById(id: string): Promise<Run | null> {
-      await new Promise((r) => setTimeout(r, 100));
+      try {
+        const res = await fetch(`${API_BASE}/runs/${id}`);
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (err) {
+        console.warn(`[API] Failed to fetch run #${id} from backend:`, err);
+      }
+
       const all = await api.runs.getAll();
       return all.find((r) => r.id === id) || null;
     },
 
     async rerun(id: string): Promise<Run> {
+      try {
+        const res = await fetch(`${API_BASE}/runs/${id}/rerun`, { method: 'POST' });
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (err) {
+        console.warn(`[API] Backend rerun failed for #${id}, falling back:`, err);
+      }
+
       await new Promise((r) => setTimeout(r, 200));
       const all = await api.runs.getAll();
       const run = all.find((r) => r.id === id);
@@ -495,6 +553,15 @@ export const api = {
     },
 
     async dismiss(id: string): Promise<void> {
+      try {
+        const res = await fetch(`${API_BASE}/runs/${id}`, { method: 'DELETE' });
+        if (res.ok) {
+          return;
+        }
+      } catch (err) {
+        console.warn(`[API] Backend dismiss failed for #${id}, falling back:`, err);
+      }
+
       await new Promise((r) => setTimeout(r, 150));
       const all = await api.runs.getAll();
       const newList = all.filter((r) => r.id !== id);
@@ -520,6 +587,15 @@ export const api = {
   // Settings
   settings: {
     async get(): Promise<UserSettings> {
+      try {
+        const res = await fetch(`${API_BASE}/settings`);
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (err) {
+        console.warn('[API] Backend unreachable for settings, using local store:', err);
+      }
+
       await new Promise((r) => setTimeout(r, 80));
       const raw = localStorage.getItem(STORAGE_KEYS.SETTINGS);
       if (raw) return JSON.parse(raw);
@@ -528,6 +604,21 @@ export const api = {
     },
 
     async update(patch: Partial<UserSettings>): Promise<UserSettings> {
+      try {
+        const res = await fetch(`${API_BASE}/settings`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patch),
+        });
+        if (res.ok) {
+          const updated = await res.json();
+          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(updated));
+          return updated;
+        }
+      } catch (err) {
+        console.warn('[API] Backend update failed for settings, falling back:', err);
+      }
+
       await new Promise((r) => setTimeout(r, 150));
       const current = await api.settings.get();
       const updated = { ...current, ...patch };
@@ -550,6 +641,19 @@ export const api = {
   // ========================================================
   usage: {
     async getTokenUsage(range: UsageRange = { preset: 'today' }, repoId?: string): Promise<TokenUsage> {
+      try {
+        const params = new URLSearchParams();
+        if (range.preset) params.set('preset', range.preset);
+        if (repoId && repoId !== 'all') params.set('repo', repoId);
+
+        const res = await fetch(`${API_BASE}/usage?${params.toString()}`);
+        if (res.ok) {
+          return await res.json();
+        }
+      } catch (err) {
+        console.warn('[API] Backend unreachable for token usage, using local store:', err);
+      }
+
       await new Promise((r) => setTimeout(r, 80));
 
       const dailyLimit = 500000;

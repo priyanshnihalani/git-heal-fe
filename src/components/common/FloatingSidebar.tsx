@@ -167,59 +167,57 @@ export const FloatingSidebar: React.FC = () => {
               </span>
             </div>
 
-            <div className="popover-divider" />
+            <div className="popover-menu-list">
+              <Link
+                to="/prs"
+                className="popover-menu-item"
+                onClick={() => setUserMenuOpen(false)}
+                role="menuitem"
+              >
+                <span>Healed Pull Requests</span>
+                <ChevronRight size={14} className="popover-item-caret" />
+              </Link>
 
-            <Link
-              to="/prs"
-              className="popover-item"
-              onClick={() => setUserMenuOpen(false)}
-              role="menuitem"
-            >
-              <span>Healed Pull Requests</span>
-              <ChevronRight size={14} className="popover-item-caret" />
-            </Link>
+              <Link
+                to="/repos"
+                className="popover-menu-item"
+                onClick={() => setUserMenuOpen(false)}
+                role="menuitem"
+              >
+                <span>Repositories</span>
+                <ChevronRight size={14} className="popover-item-caret" />
+              </Link>
 
-            <Link
-              to="/repos"
-              className="popover-item"
-              onClick={() => setUserMenuOpen(false)}
-              role="menuitem"
-            >
-              <span>Repositories</span>
-              <ChevronRight size={14} className="popover-item-caret" />
-            </Link>
+              <Link
+                to="/usage"
+                className="popover-menu-item"
+                onClick={() => setUserMenuOpen(false)}
+                role="menuitem"
+              >
+                <span>Token Quota & Usage</span>
+                <ChevronRight size={14} className="popover-item-caret" />
+              </Link>
 
-            <Link
-              to="/usage"
-              className="popover-item"
-              onClick={() => setUserMenuOpen(false)}
-              role="menuitem"
-            >
-              <span>Token Quota & Usage</span>
-              <ChevronRight size={14} className="popover-item-caret" />
-            </Link>
+              <Link
+                to="/settings"
+                className="popover-menu-item"
+                onClick={() => setUserMenuOpen(false)}
+                role="menuitem"
+              >
+                <span>Universal Settings</span>
+                <ChevronRight size={14} className="popover-item-caret" />
+              </Link>
 
-            <Link
-              to="/settings"
-              className="popover-item"
-              onClick={() => setUserMenuOpen(false)}
-              role="menuitem"
-            >
-              <span>Universal Settings</span>
-              <ChevronRight size={14} className="popover-item-caret" />
-            </Link>
-
-            <div className="popover-divider" />
-
-            <button
-              type="button"
-              className="popover-item popover-logout"
-              onClick={handleLogout}
-              role="menuitem"
-            >
-              <LogOut size={14} />
-              <span>Sign Out</span>
-            </button>
+              <button
+                type="button"
+                className="popover-menu-item logout-item"
+                onClick={handleLogout}
+                role="menuitem"
+              >
+                <LogOut size={14} />
+                <span>Sign Out</span>
+              </button>
+            </div>
           </div>
         )}
       </div>

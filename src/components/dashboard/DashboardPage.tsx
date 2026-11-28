@@ -3,6 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import type { Run, DashboardStats, TokenUsage, Repo } from '../../types';
 import { api } from '../../services/api';
 import useRunPolling from '../../hooks/useRunPolling';
+import { useGlobalSSE } from '../../hooks/useSSE';
 import StatCard from './StatCard';
 import UsageCard from './UsageCard';
 import RunRow from './RunRow';
@@ -54,10 +55,15 @@ export const DashboardPage: React.FC = () => {
     fetchDashboardData(false);
   }, [fetchDashboardData]);
 
-  // 5s Live polling hook (pauses when tab is hidden)
+  // 1. Instant SSE Stream: Updates immediately when a run is detected or changed
+  useGlobalSSE((_event) => {
+    fetchDashboardData(true);
+  });
+
+  // 2. Backup Polling: Relaxes from 5s to 30s as a fallback in case network drops
   useRunPolling(() => {
     fetchDashboardData(true);
-  }, 5000);
+  }, 30000);
 
   // Compute status counts for the segmented filter tabs
   const filterCounts = useMemo(() => {

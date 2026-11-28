@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
   GitPullRequest,
@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import type { Run } from '../../types';
 import { api } from '../../services/api';
+import { useGlobalSSE } from '../../hooks/useSSE';
 import PageHeader from '../common/PageHeader';
 import './HealedPrsPage.css';
 
@@ -26,17 +27,26 @@ export const HealedPrsPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    setIsLoading(true);
+  const fetchPrs = useCallback((silent = false) => {
+    if (!silent) setIsLoading(true);
     api.runs.getAll().then((allRuns) => {
       // Filter runs that have opened or merged PRs
       const prRuns = allRuns.filter(
         (r) => (r.status === 'PR opened' || r.status === 'Merged') && r.prNumber
       );
       setRuns(prRuns);
-      setIsLoading(false);
+      if (!silent) setIsLoading(false);
     });
   }, []);
+
+  useEffect(() => {
+    fetchPrs(false);
+  }, [fetchPrs]);
+
+  // Live SSE listener: update list immediately when a PR is opened or merged
+  useGlobalSSE((_event) => {
+    fetchPrs(true);
+  });
 
   const openCount = runs.filter((r) => r.status === 'PR opened').length;
   const mergedCount = runs.filter((r) => r.status === 'Merged').length;

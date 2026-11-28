@@ -316,11 +316,12 @@
   gap: 2px;
 }
 
-.popover-menu-item {
+.popover-menu-item,
+.popover-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 7px 10px;
+  padding: 8px 10px;
   border-radius: 8px;
   font-size: 12.5px;
   font-weight: 500;
@@ -331,22 +332,48 @@
   width: 100%;
   cursor: pointer;
   text-align: left;
-  transition: background-color 0.12s ease;
+  transition: background-color 0.12s ease, color 0.12s ease;
+  box-sizing: border-box;
 }
 
-.popover-menu-item:hover {
+.popover-menu-item:hover,
+.popover-item:hover {
   background-color: rgba(125, 125, 125, 0.1);
   color: var(--gh-text-main, #0f172a);
 }
 
-.popover-menu-item.logout-item {
+.popover-item-caret {
+  color: var(--gh-text-muted, #94a3b8);
+  flex-shrink: 0;
+  transition: transform 0.12s ease, color 0.12s ease;
+}
+
+.popover-menu-item:hover .popover-item-caret,
+.popover-item:hover .popover-item-caret {
+  transform: translateX(2px);
+  color: var(--gh-text-main, #0f172a);
+}
+
+.popover-divider {
+  height: 1px;
+  background-color: var(--gh-border, #f1f5f9);
+  margin: 6px 0;
+}
+
+.popover-menu-item.logout-item,
+.popover-item.popover-logout {
   color: #ef4444;
   margin-top: 4px;
   border-top: 1px solid var(--gh-border, #f1f5f9);
   padding-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
 }
 
-.popover-menu-item.logout-item:hover {
+.popover-menu-item.logout-item:hover,
+.popover-item.popover-logout:hover {
   background-color: rgba(239, 68, 68, 0.1);
   color: #dc2626;
 }

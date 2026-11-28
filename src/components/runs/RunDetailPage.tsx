@@ -4,6 +4,7 @@ import { Check, Copy, XCircle } from 'lucide-react';
 import type { Run } from '../../types';
 import { api } from '../../services/api';
 import useRunPolling from '../../hooks/useRunPolling';
+import { useRunSSE } from '../../hooks/useSSE';
 import StatusPill from '../common/StatusPill';
 import Skeleton from '../common/Skeleton';
 import ConfirmDialog from '../common/ConfirmDialog';
@@ -89,12 +90,17 @@ export const RunDetailPage: React.FC = () => {
     return () => document.removeEventListener('mousedown', handleOutsideClick);
   }, []);
 
-  // Poll for updates while in progress
+  // 1. Instant SSE Stream: Updates immediately when steps or patches progress
+  useRunSSE(id, (_event) => {
+    fetchRun(true);
+  });
+
+  // 2. Backup Polling: Relaxes from 4s to 30s as a fallback while in progress
   useRunPolling(() => {
     if (run && (run.status === 'Investigating' || run.status === 'Patching' || run.status === 'Verifying')) {
       fetchRun(true);
     }
-  }, 4000);
+  }, 30000);
 
   const handleRerun = async () => {
     if (!id || isRerunning) return;
