@@ -112,9 +112,13 @@ export const RepoSettingsPage: React.FC = () => {
   const handleToggleMonitoring = async () => {
     if (!repo) return;
     const nextState = !repo.monitored;
-    const updated = await api.repos.toggleMonitoring(repo.id, nextState);
-    setRepo(updated);
-    triggerSavedFeedback(nextState ? 'Monitoring activated' : 'Monitoring paused');
+    try {
+      const updated = await api.repos.toggleMonitoring(repo.id, nextState);
+      setRepo(updated);
+      triggerSavedFeedback(nextState ? 'Monitoring activated' : 'Monitoring paused');
+    } catch (err: any) {
+      alert(err.message || 'Cannot update monitoring.');
+    }
   };
 
   const handleAddSecret = async (e: React.FormEvent) => {

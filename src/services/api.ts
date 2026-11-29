@@ -7,6 +7,7 @@ import type {
   DiffLine,
   TokenUsage,
   UsageRange,
+  GeminiTextModel
 } from '../types';
 
 // Helper to compute additions/deletions from diff lines
@@ -397,22 +398,15 @@ export const api = {
     },
 
     async connectRepos(repoIds: string[]): Promise<Repo[]> {
-      await new Promise((r) => setTimeout(r, 10));
-      const all = await api.repos.getAll();
-      const updated = all.map((r) => ({
-        ...r,
-        monitored: repoIds.includes(r.id) ? true : r.monitored,
-      }));
-      localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
-      return updated.filter((r) => r.monitored);
+      for (const id of repoIds) {
+        await api.repos.toggleMonitoring(id, true);
+      }
+      return api.repos.getAll();
     },
 
     async disconnectRepo(repoId: string): Promise<Repo[]> {
-      await new Promise((r) => setTimeout(r, 10));
-      const all = await api.repos.getAll();
-      const updated = all.map((r) => (r.id === repoId ? { ...r, monitored: false } : r));
-      localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
-      return updated.filter((r) => r.monitored);
+      await api.repos.toggleMonitoring(repoId, false);
+      return api.repos.getAll();
     },
 
     async toggleMonitoring(repoId: string, monitored: boolean): Promise<Repo> {
@@ -423,18 +417,25 @@ export const api = {
           body: JSON.stringify({ monitored }),
         });
         if (res.ok) {
-          return await res.json();
+          const updatedRepo = await res.json();
+          const all = await api.repos.getAll();
+          const updated = all.map((r) => (r.id === repoId ? { ...r, monitored } : r));
+          localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
+          return updatedRepo;
         }
-      } catch (err) {
-        console.warn(`[API] Failed to toggle monitoring on backend for #${repoId}:`, err);
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData.error || 'Failed to update repository monitoring');
+      } catch (err: any) {
+        if (err.message && !err.message.includes('fetch failed') && !err.message.includes('NetworkError')) {
+          throw err;
+        }
+        const all = await api.repos.getAll();
+        const updated = all.map((r) => (r.id === repoId ? { ...r, monitored } : r));
+        localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
+        const found = updated.find((r) => r.id === repoId);
+        if (!found) throw new Error('Repo not found');
+        return found;
       }
-
-      const all = await api.repos.getAll();
-      const updated = all.map((r) => (r.id === repoId ? { ...r, monitored } : r));
-      localStorage.setItem(STORAGE_KEYS.REPOS, JSON.stringify(updated));
-      const found = updated.find((r) => r.id === repoId);
-      if (!found) throw new Error('Repo not found');
-      return found;
     },
 
     async getById(repoId: string): Promise<Repo | null> {
@@ -472,7 +473,7 @@ export const api = {
 
   // Runs
   runs: {
-        async getAll(filter?: { repo?: string; status?: string }): Promise<Run[]> {
+    async getAll(filter?: { repo?: string; status?: string }): Promise<Run[]> {
       try {
         const res = await fetch(`${API_BASE}/runs`);
         if (res.ok) {
@@ -586,6 +587,18 @@ export const api = {
 
   // Settings
   settings: {
+    async getAvailableModels(apiKey?: string): Promise<{ models: GeminiTextModel[] }> {
+      const validKey = apiKey && !apiKey.includes('••••') ? apiKey : undefined;
+      const url = validKey
+        ? `${API_BASE}/settings/models?apiKey=${encodeURIComponent(validKey)}`
+        : `${API_BASE}/settings/models`;
+
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error(`Failed to fetch models from Google: ${res.statusText}`);
+      }
+      return await res.json();
+    },
     async get(): Promise<UserSettings> {
       try {
         const res = await fetch(`${API_BASE}/settings`);

@@ -53,16 +53,24 @@ export const RepositoriesPage: React.FC = () => {
 
   const handleToggleMonitoring = async (repo: Repo) => {
     const nextState = !repo.monitored;
-    await api.repos.toggleMonitoring(repo.id, nextState);
-    setAllRepos((prev) =>
-      prev.map((r) => (r.id === repo.id ? { ...r, monitored: nextState } : r))
-    );
+    try {
+      await api.repos.toggleMonitoring(repo.id, nextState);
+      setAllRepos((prev) =>
+        prev.map((r) => (r.id === repo.id ? { ...r, monitored: nextState } : r))
+      );
+    } catch (err: any) {
+      alert(err.message || 'Cannot update repository monitoring.');
+    }
   };
 
   const handleConnectRepo = async (repoId: string) => {
-    await api.repos.connectRepos([repoId]);
-    setShowAddMenu(false);
-    await loadRepos();
+    try {
+      await api.repos.connectRepos([repoId]);
+      setShowAddMenu(false);
+      await loadRepos();
+    } catch (err: any) {
+      alert(err.message || 'Cannot connect repository.');
+    }
   };
 
   const handleDisconnectRepo = async (repoId: string) => {

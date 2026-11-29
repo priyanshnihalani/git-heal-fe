@@ -109,11 +109,22 @@ export interface EnvVar {
   isSecret?: boolean;
 }
 
+export interface GeminiTextModel {
+  id: string;
+  displayName: string;
+  description: string;
+  inputTokenLimit?: number;
+}
+
 export interface UserSettings {
   emailOnPrOpened: boolean;
   emailOnFixFailed: boolean;
   watchedBranches: string;
   onlyWatchedBranches: boolean;
+  // BYOK & Gemini Model
+  geminiApiKey?: string | null;
+  geminiModel?: string;
+  dailyTokenLimit?: number;
   // Stage C Usage settings
   pauseOnThresholdEnabled?: boolean;
   pauseThresholdPercent?: 80 | 90 | 100;
